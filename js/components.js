@@ -825,7 +825,7 @@ function renderHome() {
   </div>
     <img
       src="assets/images/testimonials/jen.jpg"
-      alt="Jen, project tester and workflow reviewer"
+      alt="Den, project tester and workflow reviewer"
       class="testimonial-photo"
     >
 
@@ -841,7 +841,7 @@ function renderHome() {
       </blockquote>
 
       <div class="testimonial-author">
-        <strong>Jen</strong>
+        <strong>Den</strong>
         <small>
           Project Tester &amp; Workflow Reviewer
         </small>
@@ -860,6 +860,10 @@ function renderHome() {
 
 function renderProjectVisual(project) {
   const projectCovers = {
+        "invoiceguard-ai": {
+      src: "assets/images/projects/invoiceguard-cover.png",
+      alt: "InvoiceGuard AI accounts payable and invoice automation"
+    },
     "bookingkoala-ghl": {
   title: "Booking CRM Sync",
   statOne: "Live",
@@ -1431,6 +1435,16 @@ function renderCaseStudy() {
   });
 
   const workflowSteps = {
+        "invoiceguard-ai": [
+      "Receive and validate the uploaded invoice",
+      "Extract structured invoice data using Gemini AI",
+      "Validate financial calculations and tax amounts",
+      "Verify the supplier and detect duplicate invoices",
+      "Archive validated invoices in Google Drive",
+      "Record invoice details in Google Sheets",
+      "Request human approval through Gmail",
+      "Update the invoice status and record the decision"
+    ],
         trackora: [
       "Retrieve Shopify products and variants",
       "Normalize and compare saved prices",
@@ -1558,9 +1572,82 @@ function renderCaseStudy() {
         }
       </header>
 
-      ${
-        details.workflowImage
-          ? `
+
+${
+  project.id === "invoiceguard-ai"
+    ? `
+      <section class="case-workflow-image-section invoiceguard-workflows">
+        <div class="case-workflow-image-heading">
+          <div>
+            <span class="section-label">
+              SYSTEM WORKFLOWS
+            </span>
+
+            <h2>Inside InvoiceGuard AI</h2>
+
+            <p>
+              Three connected n8n workflows for invoice
+              processing, human approval, and error monitoring.
+            </p>
+          </div>
+        </div>
+
+        ${[
+          {
+            title: "01 — Invoice Extraction & Validation",
+            image: "assets/images/workflows/invoiceguard-extraction.png",
+            description: "Extracts invoice data using Gemini AI, validates financial calculations, verifies suppliers, detects duplicates, and archives validated invoices."
+          },
+          {
+            title: "02 — Human Approval",
+            image: "assets/images/workflows/invoiceguard-approval.png",
+            description: "Requests approval through Gmail, processes approval or rejection, and updates the invoice status in Google Sheets."
+          },
+          {
+            title: "03 — Error Handling & Monitoring",
+            image: "assets/images/workflows/invoiceguard-error-handler.png",
+            description: "Captures workflow execution failures and sends diagnostic alerts to the administrator through Slack."
+          }
+        ].map((workflow) => `
+          <div class="case-workflow-image-heading">
+            <div>
+              <h2>${workflow.title}</h2>
+            </div>
+
+            <a
+              class="workflow-view-button"
+              href="${workflow.image}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View full image ↗
+            </a>
+          </div>
+
+          <figure class="case-workflow-figure">
+            <a
+              href="${workflow.image}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="${workflow.image}"
+                alt="${workflow.title}"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+
+            <figcaption>
+              ${workflow.description}
+            </figcaption>
+          </figure>
+        `).join("")}
+      </section>
+    `
+    : details.workflowImage
+    ? `
+
             <section class="case-workflow-image-section">
               <div class="case-workflow-image-heading">
                 <div>

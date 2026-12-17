@@ -7613,9 +7613,7 @@ a.contact-detail-item:hover {
     overflow-wrap: anywhere;
   }
 }
-/* ========================================
-   MOBILE CERTIFICATE CAROUSEL FIX
-======================================== */
+
 
 @media (max-width: 650px) {
   .certificate-home-card .certificate-stage,
@@ -7718,9 +7716,7 @@ a.contact-detail-item:hover {
     margin-top: 6px !important;
   }
 }
-/* =====================================================
-   MOBILE FIX — CREDENTIALS AND ABOUT PAGE TOP SPACING
-===================================================== */
+
 
 @media (max-width: 760px) {
   body[data-page="credentials"] .main-content,
@@ -7781,9 +7777,7 @@ a.contact-detail-item:hover {
     height: auto !important;
   }
 }
-/* =====================================================
-   FINAL MOBILE SIDEBAR SPACE FIX
-===================================================== */
+
 
 @media (max-width: 900px) {
   body[data-page="credentials"] #sidebar,
@@ -7833,9 +7827,7 @@ a.contact-detail-item:hover {
     padding-top: 0 !important;
   }
 }
-/* ========================================
-   SERVICES MOBILE GAP FIX
-======================================== */
+
 
 @media (max-width: 760px) {
   body[data-page="services"] #app {
@@ -7856,9 +7848,7 @@ a.contact-detail-item:hover {
     margin: 0 0 22px !important;
   }
 }
-/* ========================================
-   MOBILE TOOLS MARQUEE FIX
-======================================== */
+
 
 @media (max-width: 720px) {
   .tools-strip {
@@ -7904,9 +7894,7 @@ a.contact-detail-item:hover {
     flex: 0 0 auto !important;
   }
 }
-/* ========================================
-   SERVICES MOBILE MENU BLUR FIX
-======================================== */
+
 
 @media (max-width: 900px) {
   body[data-page="services"] #sidebar {
@@ -7922,9 +7910,7 @@ a.contact-detail-item:hover {
     z-index: 250 !important;
   }
 }
-/* ========================================
-   PROJECT COVER IMAGES
-======================================== */
+
 
 .project-cover-browser {
   position: relative;
@@ -7988,9 +7974,6 @@ a.contact-detail-item:hover {
   width: 19px !important;
   height: 19px !important;
 }
-/* =========================================
-   PUBLIC PROFILE VISITOR COUNTER
-========================================= */
 
 .hero-actions {
   display: flex;
@@ -8090,7 +8073,6 @@ a.contact-detail-item:hover {
     transition: none;
   }
 }
-/* Visitor counter position above tools section */
 
 .home-hero {
   position: relative;
@@ -8116,4 +8098,26 @@ a.contact-detail-item:hover {
 
 .home-hero .portfolio-visitor-counter:hover {
   border-color: #8f5738;
+}
+
+.invoiceguard-workflows .case-workflow-image-heading {
+  margin-top: 28px;
+  margin-bottom: 16px;
+}
+
+.invoiceguard-workflows .case-workflow-figure {
+  margin-bottom: 32px;
+}
+
+.invoiceguard-workflows .workflow-view-button {
+  background: #fff8f1;
+  color: #b94e24;
+  border: 1px solid #e6c5ad;
+  transition: all 0.2s ease;
+}
+
+.invoiceguard-workflows .workflow-view-button:hover {
+  background: #d96832;
+  color: #ffffff;
+  border-color: #d96832;
 }

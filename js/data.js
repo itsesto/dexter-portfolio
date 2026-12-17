@@ -187,6 +187,23 @@ tools: [
 
 portfolioData.projects = [
     {
+    id: "invoiceguard-ai",
+    title: "InvoiceGuard AI",
+    category: "Operations Automation",
+    type: "invoiceguard",
+    summary:
+      "An AI-powered accounts payable automation system that extracts invoice data, validates financial calculations, verifies suppliers, detects duplicate invoices, and manages human approval with automated error monitoring.",
+    tools: [
+      "n8n",
+      "Gemini",
+      "JavaScript",
+      "Google Sheets",
+      "Google Drive",
+      "Gmail",
+      "Slack"
+    ]
+  },
+    {
     id: "trackora",
     title: "Trackora / Custom Website & E-commerce Monitoring Dashboard",
     category: "E-Commerce Automation",
@@ -360,6 +377,12 @@ portfolioData.projectFilters = [
 
 portfolioData.homeVideos = [
     {
+    title: "InvoiceGuard AI",
+    subtitle: "AI-powered invoice automation",
+    src: "assets/videos/invoiceguard-demo.mp4",
+    projectUrl: "case-study.html?project=invoiceguard-ai"
+  },
+    {
     title: "Trackora / Custom Website & E-commerce Monitoring Dashboard",
     subtitle:
       "E-Commerce Monitoring & Intelligence Dashboard",
@@ -436,6 +459,87 @@ portfolioData.homeVideos = [
 ======================================== */
 
 portfolioData.caseStudies = {
+
+  "invoiceguard-ai": {
+    businessProblem:
+      "Accounts payable teams often spend significant time manually reviewing invoices, checking supplier information, verifying calculations, and requesting approvals. This creates risks of duplicate processing, incorrect amounts, and delayed approvals.",
+
+    businessSolution:
+      "I built InvoiceGuard AI as an intelligent accounts payable automation prototype using n8n and Gemini AI. The system extracts structured invoice data, validates financial calculations, verifies registered suppliers, detects duplicate invoices, archives validated documents, and requests human approval through Gmail. Google Sheets maintains invoice records and approval decisions, while Slack provides workflow failure alerts.",
+
+    metricsLabel: "03 — VERIFIED TEST RESULTS",
+
+    metricsTitle:
+      "What the development tests confirmed",
+
+    metricsDescription:
+      "Results observed during controlled testing with synthetic invoices, not commercial performance claims.",
+
+    metricsBadge: "TESTED PROTOTYPE",
+
+    metricsColumns: {
+      label: "Validation",
+      before: "Test scope",
+      after: "Observed result"
+    },
+
+    metrics: [
+      {
+        label: "Invoice extraction",
+        before: "Structured invoice document",
+        after: "Invoice data successfully extracted"
+      },
+      {
+        label: "Financial validation",
+        before: "Incorrect invoice total",
+        after: "Flagged for manual review"
+      },
+      {
+        label: "Supplier verification",
+        before: "Unregistered supplier",
+        after: "Routed to review queue"
+      },
+      {
+        label: "Duplicate detection",
+        before: "Repeated invoice submission",
+        after: "Additional invoice record prevented"
+      },
+      {
+        label: "Human approval",
+        before: "Approve or reject via Gmail",
+        after: "Correct invoice status recorded"
+      },
+      {
+        label: "Approval expiration",
+        before: "No response within test limit",
+        after: "Invoice remained pending approval"
+      },
+      {
+        label: "Repeated decision protection",
+        before: "Previously processed invoice",
+        after: "Existing decision preserved"
+      },
+      {
+        label: "Error monitoring",
+        before: "Controlled workflow failure",
+        after: "Slack diagnostic alert received"
+      }
+    ],
+
+    improvements: [
+      "Automated invoice data extraction using Gemini AI",
+      "Structured schema and financial validation",
+      "Registered supplier verification",
+      "Duplicate invoice detection",
+      "Centralized invoice records in Google Sheets",
+      "Original document storage in Google Drive",
+      "Human-controlled approval and rejection",
+      "Approval decision timestamps and source tracking",
+      "Asynchronous approval workflow execution",
+      "Automated Slack error notifications"
+    ]
+  },
+
 
     trackora: {
     workflowImage:
